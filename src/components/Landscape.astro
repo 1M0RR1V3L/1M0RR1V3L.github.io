@@ -1,0 +1,103 @@
+---
+// Sertão do Ceará em pixel art: serrotes de pedra, carnaúbas e açude.
+// Tudo é desenhado aqui e pintado pelos tokens, então dia e noite saem do mesmo desenho.
+import { bitmap, random, silhouette } from "../lib/pixel";
+
+const W = 960;
+const H = 190;
+const HORIZON = 156;
+const rand = random(24);
+
+const rocks: [center: number, radius: number, height: number][] = [
+  [60, 50, 36], [180, 50, 30], [270, 36, 26], [352, 46, 13], [430, 34, 11], [500, 24, 24],
+  [541, 27, 56], [584, 38, 41], [624, 30, 25], [700, 45, 34], [790, 40, 50], [870, 42, 30],
+];
+const far = silhouette(W, HORIZON, (x) =>
+  Math.max(5, ...rocks.map(([c, r, h]) => (Math.abs(x - c) < r ? h * (1 - ((x - c) / r) ** 4) ** 0.6 : 0))),
+);
+const mid = silhouette(W, HORIZON, (x) => 9 + 4 * Math.sin(x / 31) + 3 * Math.sin(x / 13 + 2) + 1.5 * Math.sin(x / 3.1));
+const bank = silhouette(W, HORIZON, (x) => 3 + 1.6 * Math.sin(x / 23 + 1) + Math.sin(x / 5));
+
+const crown = ["...#.#.#...", ".#..###..#.", "..#.###.#..", "#..#####..#", ".#########.", "..#######..", ".##.###.##.", "#...###...#"];
+const palms = [[40, 24], [54, 17], [150, 21], [236, 26], [250, 18], [338, 25], [352, 18], [364, 13], [446, 16], [458, 23], [606, 20], [620, 29], [634, 22], [735, 24], [748, 16], [840, 27], [856, 19]]
+  .map(([x, h]) => bitmap(crown, x - 5, HORIZON - h - 6) + `M${x} ${HORIZON - h}h2v${h}h-2z`)
+  .join("");
+
+// O nome fica sobre este pedaço do céu, no computador e no celular.
+const behindText = (x: number, y: number) => (x > 318 && x < 482 && y < 108) || (x > 408 && x < 552 && y < 58);
+const stars = Array.from({ length: 200 }, () => {
+  const [x, y, size] = [Math.floor(rand() * W), Math.floor(rand() * 112), rand() > 0.9 ? 2 : 1];
+  return behindText(x, y) ? "" : `M${x} ${y}h${size}v${size}h-${size}z`;
+}).join("");
+
+const cloud = ["......#####.........", "....#########..###..", "..################..", "####################", ".##################."];
+const clouds = [[90, 70], [200, 98], [395, 112], [560, 60], [660, 88], [780, 66], [890, 100]]
+  .map(([x, y]) => bitmap(cloud, x, y))
+  .join("");
+
+const disc = Array.from({ length: 19 }, (_, y) => {
+  const half = Math.round(Math.sqrt(9.4 ** 2 - (y - 9) ** 2));
+  return ".".repeat(9 - half) + "#".repeat(half * 2 + 1);
+});
+
+const ripples = [0, 1].map(() =>
+  Array.from({ length: 70 }, () => {
+    const y = HORIZON + 2 + Math.floor(rand() * (H - HORIZON - 3));
+    const w = 4 + Math.floor(rand() * (y - HORIZON + 6));
+    return `M${Math.floor(rand() * W)} ${y}h${w}v1h-${w}z`;
+  }).join(""),
+);
+---
+
+<div class="sky" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges">
+    <defs><clipPath id="water"><rect y={HORIZON} width={W} height={H - HORIZON}></rect></clipPath></defs>
+    <path class="star" d={stars}></path>
+    <path class="celestial" d={bitmap(disc, 466, 88)}></path>
+    <path class="cloud" d={clouds}></path>
+    <g id="land">
+      <path class="far" d={far}></path>
+      <path class="mid" d={mid}></path>
+      <path class="near" d={bank + palms}></path>
+    </g>
+    <rect class="water" y={HORIZON} width={W} height={H - HORIZON}></rect>
+    <g clip-path="url(#water)">
+      <use href="#land" transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`} opacity="0.4"></use>
+      <path class="ripple" d={ripples[0]}></path>
+      <path class="ripple back" d={ripples[1]}></path>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .sky {
+    --u: 3px;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(
+      var(--sky-high) 0 30%,
+      color-mix(in oklab, var(--sky-high) 75%, var(--sky-low)) 30% 45%,
+      color-mix(in oklab, var(--sky-high) 50%, var(--sky-low)) 45% 57%,
+      color-mix(in oklab, var(--sky-high) 25%, var(--sky-low)) 57% 67%,
+      var(--sky-low) 67%
+    );
+  }
+  svg { position: absolute; bottom: 0; left: calc(50% - 480 * var(--u)); width: calc(960 * var(--u)); max-width: none; height: calc(190 * var(--u)); }
+  .star { fill: var(--star); }
+  .celestial { fill: var(--celestial); }
+  .cloud { fill: var(--cloud); }
+  .far { fill: var(--land-far); }
+  .mid { fill: var(--land-mid); }
+  .near { fill: var(--land-near); }
+  .water { fill: var(--water); }
+  .ripple { fill: var(--sky-low); opacity: 0.55; }
+  @media (width >= 768px) { .sky { --u: 4px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .cloud { animation: drift 90s steps(60) infinite alternate; }
+    .ripple { animation: drift-water 6s steps(6) infinite alternate; }
+    .ripple.back { animation-direction: alternate-reverse; }
+  }
+  @keyframes drift { to { transform: translateX(60px); } }
+  @keyframes drift-water { to { transform: translateX(6px); } }
+</style>

@@ -1,0 +1,16 @@
+---
+import { idioma, textos } from "../content/textos";
+
+const { ui } = textos[idioma(Astro.currentLocale)];
+---
+
+<div class="fixed right-(--gutter) bottom-4 left-(--gutter) z-20 grid gap-4 sm:left-auto sm:w-96" role="status">
+  <div id="offline" class="frame floating flex items-center gap-4 p-4" hidden>
+    <p class="type-small">{ui.offline}</p>
+    <button class="action bordered" type="button">{ui.entendi}</button>
+  </div>
+  <div id="update" class="frame floating flex items-center gap-4 p-4" hidden>
+    <p class="type-small">{ui.versaoNova}</p>
+    <button class="action bordered ml-auto" type="button">{ui.atualizar}</button>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+import { idioma, textos } from "../content/textos";
+import Icon from "./Icon.astro";
+
+const { ui } = textos[idioma(Astro.currentLocale)];
+const themes = [
+  { value: "light", name: ui.claro, icon: "sun" },
+  { value: "dark", name: ui.escuro, icon: "moon" },
+  { value: "system", name: ui.sistema, icon: "monitor" },
+] as const;
+---
+
+<fieldset class="needs-js flex" id="theme">
+  <legend class="sr-only">{ui.tema}</legend>
+  {themes.map(({ value, name, icon }) => (
+    <label class="pick" title={name}>
+      <input class="sr-only" type="radio" name="theme" value={value} />
+      <Icon name={icon} />
+      <span class="sr-only">{name}</span>
+    </label>
+  ))}
+</fieldset>

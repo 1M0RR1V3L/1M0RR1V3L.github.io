@@ -1,0 +1,30 @@
+---
+import { idioma, textos } from "../content/textos";
+import Icon from "./Icon.astro";
+import ThemePicker from "./ThemePicker.astro";
+
+const { inicio, menu, outroIdioma, ui } = textos[idioma(Astro.currentLocale)];
+---
+
+<header class="sticky top-0 z-10 border-b-4 border-divider bg-page">
+  <div class="wrap flex h-16 items-center gap-2">
+    <a href={inicio} class="type-heading mr-auto flex min-h-11 items-center">1M0RR1V3L</a>
+    <nav aria-label={ui.secoes} class="hidden xl:block">
+      <ul class="flex gap-1">
+        {menu.map(({ id, nome }) => <li><a class="option pr-3" href={`${inicio}#${id}`}>{nome}</a></li>)}
+      </ul>
+    </nav>
+    <ThemePicker />
+    <a class="pick type-label max-xl:hidden" href={outroIdioma.url} hreflang={outroIdioma.lang} lang={outroIdioma.lang} title={outroIdioma.nome}>
+      <span aria-hidden="true">{outroIdioma.sigla}</span><span class="sr-only">{outroIdioma.nome}</span>
+    </a>
+    <button class="pick xl:hidden" type="button" popovertarget="menu" aria-label={ui.abrirMenu}><Icon name="menu" /></button>
+  </div>
+</header>
+
+<nav id="menu" popover aria-label="Menu" class="frame floating fixed top-20 right-(--gutter) bottom-auto left-auto w-64 p-2 text-ink">
+  <ul class="grid gap-1">
+    {menu.map(({ id, nome }) => <li><a class="option w-full" href={`${inicio}#${id}`}>{nome}</a></li>)}
+    <li class="mt-1 border-t-2 border-divider pt-2"><a class="option w-full" href={outroIdioma.url} hreflang={outroIdioma.lang} lang={outroIdioma.lang}>{outroIdioma.nome}</a></li>
+  </ul>
+</nav>

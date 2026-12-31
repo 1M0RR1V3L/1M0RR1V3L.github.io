@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bases visuais · 1M0RR1V3L</title>
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="stylesheet" href="../src/styles/interaction.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: var(--type-body); }
+main { max-width: var(--width-page); margin: auto; padding: var(--space-12) var(--gutter) var(--space-24); }
+h1, h2, h3, p { margin: 0; }
+h1 { font: var(--type-display); }
+h2 { font: var(--type-title); margin-bottom: var(--space-3); }
+h3 { font: var(--type-heading); margin-bottom: var(--space-3); }
+section { margin-top: var(--space-16); }
+.rule { color: var(--text-muted); max-width: var(--width-prose); margin-bottom: var(--space-6); }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-4); }
+.theme { background: var(--page); color: var(--text); padding: var(--space-6); min-width: 0; }
+.light { color-scheme: light; } .dark { color-scheme: dark; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-3); }
+.swatches div { font: var(--type-small); font-size: .8125rem; color: var(--text-muted); }
+.swatches i { display: block; height: 48px; margin: var(--pixel-sm) var(--pixel-sm) var(--space-2); box-shadow: 0 -2px var(--border), 0 2px var(--border), -2px 0 var(--border), 2px 0 var(--border); }
+.land { display: flex; height: 64px; margin-top: var(--space-6); } .land i { flex: 1; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-top: 1px solid var(--divider); }
+.row > span { font: var(--type-small); color: var(--text-muted); }
+.fonts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-6); }
+.fonts .frame { padding: var(--space-6); }
+.fonts b { display: block; font-weight: 400; line-height: 1.3; margin-bottom: var(--space-3); }
+.scale { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); font: var(--type-small); color: var(--text-muted); }
+.scale i { display: block; background: var(--primary); margin-bottom: var(--space-2); }
+#estados { width: min(1216px, 100vw - 40px); margin-left: calc((100% - min(1216px, 100vw - 40px)) / 2); }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font: var(--type-small); } th { text-align: left; font-weight: 500; color: var(--text-muted); } th, td { padding: var(--space-3) var(--space-1); white-space: nowrap; }
+.demo { padding: var(--space-4); } .demo + .demo { margin-top: var(--space-6); }
+.tag { display: inline-block; font: var(--type-label); padding: 2px 10px; }
+.gold { background: var(--gold-bg); color: var(--gold-text); } .ok { background: var(--success-bg); color: var(--success-text); }
+.lvl { font: var(--type-label); padding: 2px 10px; background: var(--gold); color: var(--on-gold); }
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: var(--space-1); } }
+a { color: var(--text-link); text-underline-offset: 3px; }
+ul { padding-left: 1.2em; max-width: var(--width-prose); }
+</style>
+</head>
+<body>
+<main>
+<h1>Bases visuais</h1>
+<p class="rule" style="font: var(--type-lead); margin-top: var(--space-4)">As cores, fontes e regras que todas as telas do portfólio vão usar.</p>
+
+<section>
+<h2>Cores</h2>
+<p class="rule">O azul comanda e o ouro aparece pouco: nível, conquistas e o que está em andamento. O roxo e o ciano do site atual saem, porque o degradê azul com roxo puxa para template e para neon.</p>
+<div class="themes" id="cores"></div>
+</section>
+
+<section>
+<h2>Fontes</h2>
+<p class="rule">Fonte pixel em títulos curtos, botões, rótulos e números, nunca abaixo de 24 px. Todo texto de leitura usa Rubik, que tem cantos levemente quadrados e combina com o pixel.</p>
+<div class="row"><span>display · topo</span><div style="font: var(--type-display); overflow-wrap: anywhere">1M0RR1V3L</div></div>
+<div class="row"><span>title · seções</span><div style="font: var(--type-title)">Seleção de projetos</div></div>
+<div class="row"><span>heading · cards</span><div style="font: var(--type-heading)">A Gaita Dourada</div></div>
+<div class="row"><span>label · botões</span><div style="font: var(--type-label)">Jogar no itch.io</div></div>
+<div class="row"><span>lead · abertura</span><div style="font: var(--type-lead)">Sou desenvolvedor full stack.</div></div>
+<div class="row"><span>body · texto</span><div style="max-width: var(--width-prose)">O stream-lan transmite a tela e o som do computador direto para os amigos na mesma rede, sem passar por um servidor no meio do caminho.</div></div>
+<div class="row"><span>small · apoio</span><div style="font: var(--type-small); color: var(--text-muted)">Godot, GDScript · 2026</div></div>
+</section>
+
+<section>
+<h2>Espaços e moldura</h2>
+<p class="rule">Tudo parte de 4 px. Não há cantos arredondados: a moldura perde um pixel em cada canto, com 4 px em cards e 2 px em botões.</p>
+<div class="scale" id="escala"></div>
+<div class="fonts" style="margin-top: var(--space-8)">
+<div class="frame"><h3>Moldura de card</h3><p style="font: var(--type-small)">Linha de 4 px, sem sombra. É a peça que dá identidade ao site.</p></div>
+<div class="frame" style="box-shadow: 0 -4px var(--border), 0 4px var(--border), -4px 0 var(--border), 4px 0 var(--border), 0 12px 0 light-dark(#1e293b1f, #00000059)"><h3>Moldura flutuante</h3><p style="font: var(--type-small)">Sombra dura, só em menus e avisos.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Interação</h2>
+<p class="rule">Botão cheio escurece. Peça com borda só ganha uma borda mais forte. Item de menu ganha a seta de seleção dos RPGs, fraca ao passar o mouse e forte quando selecionado. Pressionar desce 2 px. O contorno de foco só aparece pelo teclado.</p>
+<div id="estados"></div>
+</section>
+
+<section>
+<h2>Peças</h2>
+<div class="table"><table>
+<tr><th>Peça</th><th>Código</th><th>Uso</th></tr>
+<tr><td>Botão</td><td>.action, .action.bordered</td><td>Um cheio por tela; o resto com borda</td></tr>
+<tr><td>Item de menu</td><td>.option</td><td>Topo e menu do celular</td></tr>
+<tr><td>Ícone de escolha</td><td>.pick, ThemePicker.astro</td><td>Troca de tema</td></tr>
+<tr><td>Moldura</td><td>.frame, .frame.floating</td><td>Cards; flutuante em menu e avisos</td></tr>
+<tr><td>Etiqueta</td><td>.tag</td><td>Nível, em andamento, concluído</td></tr>
+<tr><td>Avisos</td><td>Notices.astro</td><td>Sem internet e versão nova</td></tr>
+<tr><td>Capa</td><td>CoverArt.astro</td><td>Projeto sem imagem</td></tr>
+<tr><td>Ícones</td><td>Icon.astro</td><td>Grade de 11 x 11 pixels</td></tr>
+<tr><td>Paisagem</td><td>Landscape.astro</td><td>Topo e página 404</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Movimento</h2>
+<p class="rule">120 ms para cor e clique, 220 ms para menus, 360 ms para entrada de tela. Quem pede menos movimento no sistema recebe tudo parado, inclusive a paisagem.</p>
+</section>
+
+<section>
+<h2>Como escrevemos</h2>
+<ul>
+<li>Primeira pessoa, frases curtas, português do dia a dia.</li>
+<li>O botão diz o que abre: "Jogar no itch.io", "Abrir demo", "Ver código".</li>
+<li>O tema de RPG entra no visual e em detalhes. O nome da seção continua claro: "Projetos", não "Missões".</li>
+<li>Nada de porcentagem de domínio em skill.</li>
+<li>Títulos só com a primeira letra maiúscula.</li>
+</ul>
+</section>
+</main>
+<script>
+const cores = ["page","surface","fill","border","border-hover","divider","text","text-muted","text-link","primary","primary-hover","primary-pressed","gold","gold-bg","success-bg","focus"];
+const terra = ["sky-high","sky-low","land-far","land-mid","land-near","water"];
+document.getElementById("cores").innerHTML = [["light","Claro"],["dark","Escuro"]].map(([c,n]) => `<div class="theme ${c}"><h3>${n}</h3>
+<div class="swatches">${cores.map(x => `<div><i style="background:var(--${x})"></i>${x}</div>`).join("")}</div>
+<div class="land">${terra.map(x => `<i title="${x}" style="background:var(--${x})"></i>`).join("")}</div>
+<p style="font:var(--type-small);color:var(--text-muted);margin:8px 0 24px">Paisagem do topo: ${c === "light" ? "dia" : "noite"}</p>
+<p>Texto normal com um <a href="#">link no meio</a>.</p>
+<p style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="lvl">LVL 24</span><span class="tag gold">Em andamento</span><span class="tag ok">Concluído</span></p></div>`).join("");
+document.getElementById("escala").innerHTML = [4,8,12,16,24,32,48,64,96].map(n => `<div><i style="width:${n}px;height:${n}px"></i>${n}</div>`).join("");
+const est = ["","is-hover","is-pressed","is-focus","off","is-loading","is-selected"];
+const linha = (nome, cls, txt, fora) => `<tr><th>${nome}</th>${est.map(e => `<td>${fora[e] ?? `<button class="${cls} ${e === "off" ? "" : e}" ${e === "off" ? "disabled" : ""}>${txt}</button>`}</td>`).join("")}</tr>`;
+document.getElementById("estados").innerHTML = ["light","dark"].map(c => `<div class="theme demo ${c}"><div class="table"><table><tr><th></th>${["Normal","Mouse","Pressionado","Foco","Desativado","Carregando","Selecionado"].map(x => `<th>${x}</th>`).join("")}</tr>
+${linha("Principal","action","Abrir demo",{"is-selected":"não se aplica"})}${linha("Com borda","action bordered","Ver código",{"is-selected":"não se aplica"})}${linha("Menu","option","Projetos",{"is-loading":"não se aplica"})}${linha("Ícone","pick","☀",{"off":"não se aplica","is-loading":"não se aplica"})}</table></div></div>`).join("");
+</script>
+</body>
+</html>
