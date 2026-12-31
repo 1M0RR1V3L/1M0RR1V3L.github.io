@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { idioma, textos } from "../content/textos";
+import avatar from "../assets/perfil-pixel.png";
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import Landscape from "./Landscape.astro";
+import ProjectCard from "./ProjectCard.astro";
+
+const lang = idioma(Astro.currentLocale);
+const t = textos[lang];
+const nome = Object.fromEntries(t.menu.map((item) => [item.id, item.nome]));
+const projetos = (await getCollection("projetos", ({ id }) => id.startsWith(`${lang}/`))).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<Base>
+  <div class="relative h-[clamp(480px,74svh,760px)]">
+    <Landscape />
+    <div class="wrap relative pt-12 md:pt-16">
+      <h1 class="type-display">1M0RR1V3L</h1>
+      <p class="type-lead mt-2 mb-4">{t.papel}</p>
+      <span class="tag level">LVL 24</span>
+    </div>
+  </div>
+
+  <section id="sobre" class="relative -mt-20 pt-0! md:-mt-24" aria-label={nome.sobre}>
+    <div class="wrap">
+      <div class="frame grid gap-6 p-6 md:grid-cols-[192px_1fr] md:gap-8">
+        <Image src={avatar} alt={t.avatar} width={96} height={96} format="png" loading="eager" class="size-24 [image-rendering:pixelated] md:size-48" />
+        <div class="grid content-center gap-3">
+          {t.sobre.map((fala) => <p class="max-w-(--width-prose)">{fala}</p>)}
+          <p class="mt-3"><a class="action" href="#projetos">{t.verProjetos}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" class="pt-0!">
+    <div class="wrap">
+      <h2 class="type-title mb-8">{nome.projetos}</h2>
+      <div class="grid gap-8 md:grid-cols-2">
+        {projetos.map((projeto) => <ProjectCard projeto={projeto} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia" class="pt-0!">
+    <div class="wrap">
+      <h2 class="type-title mb-8">{nome.experiencia}</h2>
+      <ol class="divide-y-2 divide-divider border-y-2 border-divider">
+        {t.experiencia.map(({ periodo, nome, papel, descricao, emAndamento }) => (
+          <li class="grid gap-2 py-6 md:grid-cols-[200px_1fr] md:gap-8">
+            <p class="type-label text-muted">{periodo}</p>
+            <div class="grid gap-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h3 class="type-lead font-medium!">{nome}</h3>
+                {emAndamento && <span class="tag ongoing">{t.ui.emAndamento}</span>}
+              </div>
+              <p class="type-small text-muted">{papel}</p>
+              <p class="max-w-(--width-prose)">{descricao}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="pesquisa" class="bg-surface">
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 class="type-title mb-6">{nome.pesquisa}</h2>
+        <p class="mb-6">{t.pesquisa.laboratorio}</p>
+        <a class="action bordered" href="https://resetlab.com.br" target="_blank" rel="noopener">{t.pesquisa.verLaboratorio}<Icon name="external" size={11} /></a>
+      </div>
+      <article class="grid content-start gap-4 border-divider md:border-l-4 md:pl-12">
+        <p class="type-small text-muted">{t.pesquisa.evento}</p>
+        <h3 class="type-lead font-medium!" lang="en">PeacemakerBot: A LLM-Powered Bot for Identifying and Reducing Signs of Incivility in GitHub Conversations</h3>
+        <p class="max-w-(--width-prose)">{t.pesquisa.artigo}</p>
+        <p><a class="action bordered" href="https://doi.org/10.5753/sbes.2025.10983" target="_blank" rel="noopener">{t.pesquisa.lerArtigo}<Icon name="external" size={11} /></a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="type-title mb-8">{nome.skills}</h2>
+      <div class="frame">
+        <dl class="grid gap-x-8 gap-y-4 border-b-4 border-line p-6 sm:grid-cols-2 lg:grid-cols-4">
+          {t.ficha.map(([nome, valor]) => <div><dt class="type-small text-muted">{nome}</dt><dd class="type-label">{valor}</dd></div>)}
+        </dl>
+        <div class="grid gap-10 p-6 md:grid-cols-3">
+          {t.skills.map(({ grupo, itens }) => (
+            <div>
+              <h3 class="type-heading mb-3">{grupo}</h3>
+              <ul class="divide-y-2 divide-divider">
+                {itens.map(([nome, usadoEm]) => (
+                  <li class="py-2.5">
+                    <span class="block font-medium">{nome}</span>
+                    <span class="type-small block text-muted">{usadoEm ?? t.semProjeto}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao" class="pt-0!">
+    <div class="wrap">
+      <h2 class="type-title mb-8">{nome.formacao}</h2>
+      <ol class="divide-y-2 divide-divider border-y-2 border-divider">
+        {t.formacao.map(({ nome, onde, emAndamento }) => (
+          <li class="grid gap-3 py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-8">
+            <div><h3 class="type-lead font-medium!">{nome}</h3><p class="type-small text-muted">{onde}</p></div>
+            <span class:list={["tag justify-self-start", emAndamento ? "ongoing" : "done"]}>{emAndamento ? t.ui.emAndamento : t.ui.concluido}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contato" class="bg-surface">
+    <div class="wrap">
+      <h2 class="type-title mb-4">{nome.contato}</h2>
+      <p class="mb-6 max-w-(--width-prose)">{t.convite}</p>
+      <ul class="flex flex-wrap gap-3">
+        <li><a class="action bordered" href={`mailto:${t.email}`}><span class="sr-only">E-mail: </span>{t.email}</a></li>
+        {t.contato.map(({ nome, url }) => <li><a class="action bordered" href={url} target="_blank" rel="me noopener">{nome}<Icon name="external" size={11} /></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

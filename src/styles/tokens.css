@@ -1,0 +1,120 @@
+/* Tokens do portfólio. Os componentes usam só estes papéis, nunca valores soltos.
+   light-dark() escolhe o valor pelo color-scheme do elemento: claro, escuro. */
+@font-face {
+  font-family: "Jersey 10";
+  src: url("../fonts/jersey-10.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("../fonts/rubik-var.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Texto */
+  --text: light-dark(#1e293b, #f8fafc);
+  --text-muted: light-dark(#56647a, #cbd5e1);
+  --text-disabled: light-dark(#94a3b8, #64748b);
+  --text-link: light-dark(#2952c8, #9bb8ff);
+  --on-primary: #ffffff;
+
+  /* Superfícies */
+  --page: light-dark(#f8fafc, #0f172a);
+  --surface: light-dark(#ffffff, #1e293b);
+  --fill: light-dark(#e8eef8, #2b3a52);
+
+  /* Linhas */
+  --border: light-dark(#c3cede, #475872);
+  --border-hover: light-dark(#64748b, #94a3b8);
+  --divider: light-dark(#e2e8f0, #334155);
+
+  /* Camadas translúcidas para peças sem borda */
+  --tint-hover: light-dark(#3569f60f, #9bb8ff14);
+  --tint-pressed: light-dark(#3569f62e, #9bb8ff3d);
+  --tint-selected: light-dark(#3569f61f, #9bb8ff29);
+
+  /* Ação principal */
+  --primary: #3569f6;
+  --primary-hover: #2952c8;
+  --primary-pressed: #2142a6;
+  --focus: light-dark(#3569f6, #fbbf24);
+
+  /* Ouro: só nível, conquistas e "em andamento" */
+  --gold: #fbbf24;
+  --on-gold: #1e293b;
+  --gold-bg: light-dark(#fef3c7, #45330f);
+  --gold-text: light-dark(#854109, #fcd675);
+
+  --success-bg: light-dark(#d9f5ea, #11403a);
+  --success-text: light-dark(#075e45, #7fe3bf);
+
+  /* Paisagem do topo: dia, noite */
+  --sky-high: light-dark(#a9ccf7, #0f172a);
+  --sky-low: light-dark(#e3effc, #26375c);
+  --land-far: light-dark(#8badde, #2c4270);
+  --land-mid: light-dark(#5b84c9, #223458);
+  --land-near: light-dark(#34589e, #17233f);
+  --water: light-dark(#bcd6f5, #1c2c4e);
+
+  --celestial: light-dark(#fff1b8, #e8eefc);
+  --star: light-dark(#ffffff00, #cbd5e1);
+  --cloud: light-dark(#ffffff, #1d2b4d);
+
+  /* Tipografia */
+  --font-pixel: "Jersey 10", ui-monospace, monospace;
+  --font-body: "Rubik", system-ui, sans-serif;
+  --type-display: 400 clamp(4rem, 2.6rem + 5.8vw, 7rem) / 0.9 var(--font-pixel);
+  --type-title: 400 clamp(2.5rem, 2.2rem + 1.4vw, 3.25rem) / 1 var(--font-pixel);
+  --type-heading: 400 2rem / 1.1 var(--font-pixel);
+  --type-label: 400 1.5rem / 1.15 var(--font-pixel);
+  --type-lead: 400 1.25rem / 1.6 var(--font-body);
+  --type-body: 400 1.0625rem / 1.65 var(--font-body);
+  --type-small: 400 0.9375rem / 1.5 var(--font-body);
+
+  /* Espaços */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Moldura: em vez de raio, o canto perde um "pixel" */
+  --pixel-sm: 2px;
+  --pixel: 4px;
+
+  /* Sombra dura, só em peças flutuantes */
+  --shadow: 0 8px 0 light-dark(#1e293b1f, #00000059);
+  --shadow-strong: 0 12px 0 light-dark(#1e293b33, #00000080);
+
+  /* Layout */
+  --width-page: 1120px;
+  --width-prose: 640px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --tap: 44px;
+
+  /* Movimento */
+  --motion-quick: 120ms;
+  --motion-fast: 220ms;
+  --motion-medium: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-quick: 0ms;
+    --motion-fast: 0ms;
+    --motion-medium: 0ms;
+  }
+}

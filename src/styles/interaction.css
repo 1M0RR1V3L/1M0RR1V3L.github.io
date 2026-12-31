@@ -1,0 +1,94 @@
+/* Regras de interação. As classes .is-* repetem o estado para mostrá-lo no guia. */
+.frame {
+  --line: var(--border);
+  margin: var(--pixel);
+  background: var(--surface);
+  box-shadow: 0 calc(-1 * var(--pixel)) var(--line), 0 var(--pixel) var(--line),
+    calc(-1 * var(--pixel)) 0 var(--line), var(--pixel) 0 var(--line);
+}
+
+.action, .option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  border: 0;
+  font: var(--type-label);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+.action {
+  --line: var(--primary);
+  --pixel: var(--pixel-sm);
+  margin: var(--pixel);
+  padding: var(--space-2) var(--space-6);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 calc(-1 * var(--pixel)) var(--line), 0 var(--pixel) var(--line),
+    calc(-1 * var(--pixel)) 0 var(--line), var(--pixel) 0 var(--line);
+  transition: background-color var(--motion-quick), box-shadow var(--motion-quick), translate var(--motion-quick);
+}
+.action:hover, .action.is-hover { --line: var(--primary-hover); background: var(--primary-hover); }
+.action:active, .action.is-pressed { --line: var(--primary-pressed); background: var(--primary-pressed); translate: 0 2px; }
+
+.action.bordered { --line: var(--border); background: var(--surface); color: var(--text); }
+.action.bordered:hover, .action.bordered.is-hover { --line: var(--border-hover); }
+.action.bordered:active, .action.bordered.is-pressed { --line: var(--border-hover); background: var(--fill); }
+
+.option { justify-content: flex-start; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-8); background: transparent; color: var(--text); }
+.option::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  width: 8px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 25% 0, 25% 16.6%, 50% 16.6%, 50% 33.3%, 75% 33.3%, 75% 41.6%, 100% 41.6%, 100% 58.3%, 75% 58.3%, 75% 66.6%, 50% 66.6%, 50% 83.3%, 25% 83.3%, 25% 100%, 0 100%);
+  opacity: 0;
+}
+.option:hover, .option.is-hover { background: var(--tint-hover); }
+.option:is(:hover, .is-hover, .is-pressed)::before { opacity: 0.45; }
+.option:active, .option.is-pressed { background: var(--tint-pressed); }
+.option[aria-current], .option.is-selected { background: var(--tint-selected); color: var(--text-link); }
+.option[aria-current]::before, .option.is-selected::before { opacity: 1; }
+
+:is(.action, .option, a):focus-visible, .is-focus { outline: 3px solid var(--focus); outline-offset: 5px; }
+
+:is(.action, .option):disabled { --line: var(--divider); background: var(--fill); color: var(--text-disabled); cursor: not-allowed; translate: none; }
+.option:disabled { background: transparent; }
+
+.is-loading { color: transparent !important; pointer-events: none; }
+.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin-left: -20px;
+  background: var(--on-primary);
+  box-shadow: 10px 0 var(--on-primary), 20px 0 var(--on-primary);
+  animation: carregando 900ms steps(3) infinite;
+}
+.action.bordered.is-loading::after { background: var(--text); box-shadow: 10px 0 var(--text), 20px 0 var(--text); }
+@keyframes carregando { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 -30px 0 0); } }
+@media (prefers-reduced-motion: reduce) { .is-loading::after { animation: none; } }
+
+/* Peças flutuantes: menu e avisos */
+.frame.floating {
+  box-shadow: 0 calc(-1 * var(--pixel)) var(--line), 0 var(--pixel) var(--line),
+    calc(-1 * var(--pixel)) 0 var(--line), var(--pixel) 0 var(--line), var(--shadow);
+}
+
+/* Escolha entre ícones (tema) */
+.pick { border: 0; background: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); color: var(--text-muted); cursor: pointer; }
+.pick:hover, .pick.is-hover { background: var(--tint-hover); }
+.pick:active, .pick.is-pressed { background: var(--tint-pressed); }
+.pick:has(:checked), .pick.is-selected { background: var(--tint-selected); color: var(--text-link); }
+.pick:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: -1px; }
+
+/* Etiquetas */
+.tag { display: inline-block; padding: 2px 10px; font: var(--type-label); background: var(--fill); color: var(--text); }
+.tag.level { background: var(--gold); color: var(--on-gold); }
+.tag.ongoing { background: var(--gold-bg); color: var(--gold-text); }
+.tag.done { background: var(--success-bg); color: var(--success-text); }

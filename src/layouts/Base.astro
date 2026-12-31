@@ -1,0 +1,70 @@
+---
+import "../styles/global.css";
+import jersey from "../fonts/jersey-10.woff2?url";
+import rubik from "../fonts/rubik-var.woff2?url";
+import { idioma, textos } from "../content/textos";
+import Header from "../components/Header.astro";
+import Notices from "../components/Notices.astro";
+
+interface Props {
+  titulo?: string;
+}
+const t = textos[idioma(Astro.currentLocale)];
+const { titulo = t.titulo } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={t.descricao} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL(textos.pt.inicio, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(textos.en.inicio, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(textos.pt.inicio, Astro.site)} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={t.descricao} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="1M0RR1V3L, LVL 24" />
+    <meta property="og:locale" content={t.lang.replace("-", "_")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href={jersey} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={rubik} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Antes da primeira pintura, para o tema salvo não piscar.
+      document.documentElement.classList.add("js");
+      try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a href="#conteudo" class="action sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30">{t.ui.pular}</a>
+    <Header />
+    <main id="conteudo"><slot /></main>
+    <footer class="border-t-4 border-divider">
+      <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-8">
+        <p class="type-small mr-auto text-muted">© {new Date().getFullYear()} 1M0RR1V3L</p>
+        <a class="type-small flex min-h-11 items-center text-link underline underline-offset-4" href="https://github.com/1M0RR1V3L/1M0RR1V3L.github.io" target="_blank" rel="noopener">{t.ui.codigoDoSite}</a>
+        <button id="install" class="action bordered" type="button" hidden>{t.ui.instalar}</button>
+      </div>
+    </footer>
+    <Notices />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
