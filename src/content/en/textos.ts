@@ -66,9 +66,8 @@ export const en: Textos = {
         ["TypeScript", "stream-lan, my-calendar"],
         ["Python", "price-webscraping"],
         ["GDScript", "A Gaita Dourada"],
-        ["C++", "stream-lan"],
+        ["C / C++", "stream-lan"],
         ["JavaScript"],
-        ["C"],
       ],
     },
     {
