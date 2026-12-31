@@ -16,9 +16,11 @@ const screen = (x: number): Rect[] => [
 const stream: Rect[] = [
   [0, 0, 64, 48, "land-mid"], [0, 34, 64, 14, "land-near"],
   [16, 34, 1, 7, "gold"], [16, 41, 32, 1, "gold"], [47, 34, 1, 7, "gold"],
-  [22, 40, 3, 3, "gold"], [31, 40, 3, 3, "gold"], [40, 40, 3, 3, "gold"],
   ...screen(6), ...screen(36),
 ];
+
+// Os pacotes andam 9 pixels, a distância entre eles, e o ciclo recomeça sem emenda.
+const packets = [13, 22, 31, 40];
 
 const cartucho: Rect[] = [
   [0, 0, 64, 48, "land-mid"], [18, 8, 28, 32, "text"], [19, 9, 26, 30, "fill"],
@@ -36,5 +38,22 @@ const rects = art === "stream" ? stream : cartucho;
 ) : (
   <svg viewBox="0 0 64 48" class="block h-full w-full" shape-rendering="crispEdges" aria-hidden="true">
     {rects.map(([x, y, width, height, color]) => <rect {x} {y} {width} {height} style={`fill:var(--${color})`} />)}
+    {art === "stream" && (
+      <>
+        <defs><clipPath id="cable"><rect x="16" y="40" width="32" height="3"></rect></clipPath></defs>
+        <g clip-path="url(#cable)">
+          <g class="packets">{packets.map((x) => <rect {x} y="40" width="3" height="3" />)}</g>
+        </g>
+      </>
+    )}
   </svg>
 )}
+
+<style>
+  .packets { fill: var(--gold); }
+  @media (prefers-reduced-motion: no-preference) {
+    .packets { animation: send 900ms steps(9) infinite paused; }
+    :global(.card:hover) .packets { animation-play-state: running; }
+  }
+  @keyframes send { to { transform: translateX(9px); } }
+</style>

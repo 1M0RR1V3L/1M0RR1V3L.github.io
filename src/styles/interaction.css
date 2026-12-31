@@ -80,6 +80,33 @@
     calc(-1 * var(--pixel)) 0 var(--line), var(--pixel) 0 var(--line), var(--shadow);
 }
 
+/* Cartão de projeto: sobe no hover e pisca em dourado quando se chega nele por um link */
+.frame.card {
+  --drop: 0 0 0 transparent;
+  position: relative;
+  box-shadow: 0 calc(-1 * var(--pixel)) var(--line), 0 var(--pixel) var(--line),
+    calc(-1 * var(--pixel)) 0 var(--line), var(--pixel) 0 var(--line), var(--drop);
+  transition: box-shadow var(--motion-quick), translate var(--motion-quick) var(--ease);
+}
+.frame.card:has(:focus-visible) { --line: var(--border-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .frame.card:hover { --line: var(--border-hover); --drop: var(--shadow-strong); translate: 0 -4px; }
+  /* Cobre o vão que o cartão deixa ao subir, para o hover não piscar na borda de baixo. */
+  .frame.card:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8px; }
+  .action:hover [data-icon="external"] { translate: 2px -2px; }
+}
+.action [data-icon="external"] { transition: translate var(--motion-quick) var(--ease); }
+.frame.card:target { animation: found 500ms step-end 500ms 3; }
+@keyframes found { 0% { --line: var(--gold); } 50% { --line: var(--border); } }
+@media (prefers-reduced-motion: reduce) {
+  .frame.card:hover { translate: none; }
+  .action:hover [data-icon="external"] { translate: none; }
+  .frame.card:target { --line: var(--gold); animation: none; }
+}
+
+.skill-link { display: inline-block; padding-block: 2px; color: var(--text-link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; transition: text-decoration-color var(--motion-quick); }
+.skill-link:hover { text-decoration-color: currentColor; }
+
 /* Escolha entre ícones (tema) */
 .pick { border: 0; background: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); color: var(--text-muted); cursor: pointer; }
 .pick:hover, .pick.is-hover { background: var(--tint-hover); }
@@ -89,6 +116,7 @@
 
 /* Etiquetas */
 .tag { display: inline-block; padding: 2px 10px; font: var(--type-label); background: var(--fill); color: var(--text); }
+.tag.small { font: var(--type-small); }
 .tag.level { background: var(--gold); color: var(--on-gold); }
 .tag.ongoing { background: var(--gold-bg); color: var(--gold-text); }
 .tag.done { background: var(--success-bg); color: var(--success-text); }
