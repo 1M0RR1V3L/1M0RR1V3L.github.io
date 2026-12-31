@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { idioma, textos } from "../content/textos";
+import { ancora } from "../lib/projetos";
 import avatar from "../assets/perfil-pixel.png";
 import Base from "../layouts/Base.astro";
 import Icon from "./Icon.astro";
@@ -12,6 +13,7 @@ const lang = idioma(Astro.currentLocale);
 const t = textos[lang];
 const nome = Object.fromEntries(t.menu.map((item) => [item.id, item.nome]));
 const projetos = (await getCollection("projetos", ({ id }) => id.startsWith(`${lang}/`))).sort((a, b) => a.data.ordem - b.data.ordem);
+const ancoras = new Map(projetos.map(({ id, data }) => [data.titulo, ancora(id)]));
 ---
 
 <Base>
@@ -97,7 +99,11 @@ const projetos = (await getCollection("projetos", ({ id }) => id.startsWith(`${l
                 {itens.map(([nome, usadoEm]) => (
                   <li class="py-2.5">
                     <span class="block font-medium">{nome}</span>
-                    <span class="type-small block text-muted">{usadoEm ?? t.semProjeto}</span>
+                    <span class="type-small block text-muted">
+                      {usadoEm?.split(", ").map((projeto, i) => (
+                        <>{i > 0 && ", "}{ancoras.has(projeto) ? <a class="skill-link" href={`#${ancoras.get(projeto)}`}>{projeto}</a> : projeto}</>
+                      )) ?? t.semProjeto}
+                    </span>
                   </li>
                 ))}
               </ul>

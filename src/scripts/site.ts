@@ -28,6 +28,11 @@ applyTheme(savedTheme());
 picker.addEventListener("change", (event) => {
   const theme = (event.target as HTMLInputElement).value;
   applyTheme(theme);
+  // O ícone escolhido nasce de baixo, como o sol e a lua na paisagem.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const icon = (event.target as HTMLInputElement).closest("label")!.querySelector("svg")!;
+    icon.animate({ translate: ["0 10px", "0 0"], opacity: [0, 1] }, { duration: 220, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+  }
   try {
     if (theme === "system") localStorage.removeItem("theme");
     else localStorage.setItem("theme", theme);
@@ -60,6 +65,17 @@ const spy = new IntersectionObserver(
   { rootMargin: "-40% 0px -59% 0px" },
 );
 document.querySelectorAll("section[id]").forEach((section) => spy.observe(section));
+
+// Das skills para o cartão do projeto: pisca de novo mesmo se ele já for o alvo.
+document.querySelectorAll<HTMLAnchorElement>("a.skill-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (link.hash !== location.hash) return;
+    const card = byId(link.hash.slice(1));
+    card.style.animation = "none";
+    void card.offsetWidth; // recalcula o estilo, para a animação recomeçar
+    card.style.animation = "";
+  });
+});
 
 // Avisos
 const offline = byId("offline");
