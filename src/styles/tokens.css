@@ -61,7 +61,10 @@
   --land-near: light-dark(#34589e, #17233f);
   --water: light-dark(#bcd6f5, #1c2c4e);
 
-  --celestial: light-dark(#fff1b8, #e8eefc);
+  --sun: #fff1b8;
+  --moon: #e8eefc;
+  --moon-crater: #bccaec;
+  --night: 0; /* 0 de dia, 1 de noite: move o sol e a lua */
   --star: light-dark(#ffffff00, #cbd5e1);
   --cloud: light-dark(#ffffff, #1d2b4d);
 
@@ -105,16 +108,19 @@
   --motion-quick: 120ms;
   --motion-fast: 220ms;
   --motion-medium: 360ms;
+  --motion-scene: 700ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] { color-scheme: dark; --night: 1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --night: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-quick: 0ms;
     --motion-fast: 0ms;
     --motion-medium: 0ms;
+    --motion-scene: 0ms;
   }
 }

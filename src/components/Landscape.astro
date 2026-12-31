@@ -40,20 +40,43 @@ const disc = Array.from({ length: 19 }, (_, y) => {
   return ".".repeat(9 - half) + "#".repeat(half * 2 + 1);
 });
 
-const ripples = [0, 1].map(() =>
-  Array.from({ length: 70 }, () => {
+const craters = [[5, 4, 4, 3], [12, 7, 3, 3], [6, 11, 3, 2], [11, 14, 4, 2], [12, 3, 2, 1]]
+  .map(([x, y, w, h]) => `M${466 + x} ${88 + y}h${w}v${h}h-${w}z`)
+  .join("");
+
+const ripples = [0, 1, 2, 3].map(() =>
+  Array.from({ length: 35 }, () => {
     const y = HORIZON + 2 + Math.floor(rand() * (H - HORIZON - 3));
     const w = 4 + Math.floor(rand() * (y - HORIZON + 6));
     return `M${Math.floor(rand() * W)} ${y}h${w}v1h-${w}z`;
   }).join(""),
 );
+
+// O reflexo é cortado em faixas de 2 pixels; cada grupo de faixas balança em um tempo da onda.
+const bands = [0, 1, 2, 3].map((phase) =>
+  Array.from({ length: H - HORIZON }, (_, y) => y)
+    .filter((y) => (y >> 1) % 4 === phase)
+    .map((y) => `M0 ${HORIZON + y}h${W}v1h-${W}z`)
+    .join(""),
+);
+
+// Rastro de luz do sol ou da lua: linhas de larguras variadas, em dois grupos que balançam em sentidos opostos.
+const glints = [0, 1].map((group) =>
+  [17, 11, 15, 7, 13, 9, 15, 5, 11, 7, 9, 3, 7, 5]
+    .map((w, i) => (i % 2 === group ? `M${475 - (w >> 1)} ${HORIZON + 1 + i * 2}h${w}v1h-${w}z` : ""))
+    .join(""),
+);
 ---
 
 <div class="sky" aria-hidden="true">
   <svg viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges">
-    <defs><clipPath id="water"><rect y={HORIZON} width={W} height={H - HORIZON}></rect></clipPath></defs>
+    <defs>{bands.map((d, i) => <clipPath id={`band-${i}`}><path d={d}></path></clipPath>)}</defs>
     <path class="star" d={stars}></path>
-    <path class="celestial" d={bitmap(disc, 466, 88)}></path>
+    <path class="celestial sun" d={bitmap(disc, 466, 88)}></path>
+    <g class="celestial moon">
+      <path d={bitmap(disc, 466, 88)}></path>
+      <path class="crater" d={craters}></path>
+    </g>
     <path class="cloud" d={clouds}></path>
     <g id="land">
       <path class="far" d={far}></path>
@@ -61,43 +84,76 @@ const ripples = [0, 1].map(() =>
       <path class="near" d={bank + palms}></path>
     </g>
     <rect class="water" y={HORIZON} width={W} height={H - HORIZON}></rect>
-    <g clip-path="url(#water)">
-      <use href="#land" transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`} opacity="0.4"></use>
-      <path class="ripple" d={ripples[0]}></path>
-      <path class="ripple back" d={ripples[1]}></path>
-    </g>
+    {bands.map((_, i) => (
+      <g clip-path={`url(#band-${i})`}>
+        <g class="wave" style={`--i: ${i}`}>
+          <use href="#land" transform={`translate(0 ${HORIZON * 2}) scale(1 -1)`} opacity="0.4"></use>
+        </g>
+      </g>
+    ))}
+    {["sun", "moon"].map((name) => (
+      <g class:list={["glow", name]}>{glints.map((d, i) => <path class="glint" style={`--i: ${i * 2}`} d={d}></path>)}</g>
+    ))}
+    {ripples.map((d, i) => <path class="ripple" style={`--i: ${i}`} d={d}></path>)}
   </svg>
 </div>
 
 <style>
+  /* Registradas como cor para o degradê do céu poder mudar aos poucos. */
+  @property --high { syntax: "<color>"; inherits: true; initial-value: transparent; }
+  @property --low { syntax: "<color>"; inherits: true; initial-value: transparent; }
   .sky {
     --u: 3px;
+    --high: var(--sky-high);
+    --low: var(--sky-low);
+    transition: --high var(--motion-medium), --low var(--motion-medium);
     position: absolute;
     inset: 0;
     overflow: hidden;
     background: linear-gradient(
-      var(--sky-high) 0 30%,
-      color-mix(in oklab, var(--sky-high) 75%, var(--sky-low)) 30% 45%,
-      color-mix(in oklab, var(--sky-high) 50%, var(--sky-low)) 45% 57%,
-      color-mix(in oklab, var(--sky-high) 25%, var(--sky-low)) 57% 67%,
-      var(--sky-low) 67%
+      var(--high) 0 30%,
+      color-mix(in oklab, var(--high) 75%, var(--low)) 30% 45%,
+      color-mix(in oklab, var(--high) 50%, var(--low)) 45% 57%,
+      color-mix(in oklab, var(--high) 25%, var(--low)) 57% 67%,
+      var(--low) 67%
     );
   }
   svg { position: absolute; bottom: 0; left: calc(50% - 480 * var(--u)); width: calc(960 * var(--u)); max-width: none; height: calc(190 * var(--u)); }
   .star { fill: var(--star); }
-  .celestial { fill: var(--celestial); }
+  /* O astro que sai desce para trás do açude; o outro nasce logo depois. */
+  .celestial {
+    translate: 0 calc(var(--away) * 70px);
+    transition: translate var(--motion-scene) var(--ease) calc((1 - var(--away)) * var(--motion-scene) * 0.5);
+  }
+  .sun { --away: var(--night); fill: var(--sun); }
+  .moon { --away: calc(1 - var(--night)); fill: var(--moon); }
+  .crater { fill: var(--moon-crater); }
+  .glow {
+    opacity: calc((1 - var(--away)) * 0.75);
+    transition: opacity var(--motion-medium) calc((1 - var(--away)) * var(--motion-scene));
+  }
+  .star, .cloud, .far, .mid, .near, .water { transition: fill var(--motion-medium); }
   .cloud { fill: var(--cloud); }
   .far { fill: var(--land-far); }
   .mid { fill: var(--land-mid); }
   .near { fill: var(--land-near); }
   .water { fill: var(--water); }
-  .ripple { fill: var(--sky-low); opacity: 0.55; }
+  .ripple { fill: var(--low); opacity: 0.55; }
   @media (width >= 768px) { .sky { --u: 4px; } }
   @media (prefers-reduced-motion: no-preference) {
     .cloud { animation: drift 90s steps(60) infinite alternate; }
-    .ripple { animation: drift-water 6s steps(6) infinite alternate; }
-    .ripple.back { animation-direction: alternate-reverse; }
+    .wave, .glint { animation: sway 3.2s step-end calc(var(--i) * -0.8s) infinite; }
+    .ripple { animation: shimmer 6s steps(6) calc(var(--i) * -1.5s) infinite; }
   }
   @keyframes drift { to { transform: translateX(60px); } }
-  @keyframes drift-water { to { transform: translateX(6px); } }
+  @keyframes sway {
+    0%, 50% { transform: none; }
+    25% { transform: translateX(1px); }
+    75% { transform: translateX(-1px); }
+  }
+  @keyframes shimmer {
+    0% { opacity: 0; transform: translateX(-3px); }
+    50% { opacity: 0.7; }
+    100% { opacity: 0; transform: translateX(3px); }
+  }
 </style>
