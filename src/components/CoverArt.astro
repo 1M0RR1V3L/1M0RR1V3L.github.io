@@ -36,7 +36,7 @@ const rects = art === "stream" ? stream : cartucho;
     <MyCalendarLogo class="h-3/5 w-auto" />
   </div>
 ) : (
-  <svg viewBox="0 0 64 48" class="block h-full w-full" shape-rendering="crispEdges" aria-hidden="true">
+  <svg viewBox="0 0 64 48" class="scene block h-full w-full" shape-rendering="crispEdges" aria-hidden="true">
     {rects.map(([x, y, width, height, color]) => <rect {x} {y} {width} {height} style={`fill:var(--${color})`} />)}
     {art === "stream" && (
       <>
@@ -50,6 +50,8 @@ const rects = art === "stream" ? stream : cartucho;
 )}
 
 <style>
+  /* Continua a parede e o chão do desenho quando o cartão é mais alto que ele. */
+  .scene { background: linear-gradient(var(--land-mid) 50%, var(--land-near) 50%); }
   .packets { fill: var(--gold); }
   @media (prefers-reduced-motion: no-preference) {
     .packets { animation: send 900ms steps(9) infinite paused; }

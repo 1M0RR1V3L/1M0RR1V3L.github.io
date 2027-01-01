@@ -1,4 +1,5 @@
 import { registerSW } from "virtual:pwa-register";
+import { startWorld } from "./world";
 
 const root = document.documentElement;
 const byId = (id: string) => document.getElementById(id)!;
@@ -50,21 +51,8 @@ menu.addEventListener("click", (event) => {
   if ((event.target as Element).closest("a")) menu.hidePopover();
 });
 
-// Marca no menu a seção que está na tela
-const links = document.querySelectorAll<HTMLAnchorElement>("nav a.option");
-const spy = new IntersectionObserver(
-  (entries) => {
-    for (const { isIntersecting, target } of entries) {
-      for (const link of links) {
-        if (link.hash !== `#${target.id}`) continue;
-        if (isIntersecting) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      }
-    }
-  },
-  { rootMargin: "-40% 0px -59% 0px" },
-);
-document.querySelectorAll("section[id]").forEach((section) => spy.observe(section));
+const track = document.getElementById("track");
+if (track) startWorld(track); // a página 404 não tem a faixa
 
 // Das skills para o cartão do projeto: pisca de novo mesmo se ele já for o alvo.
 document.querySelectorAll<HTMLAnchorElement>("a.skill-link").forEach((link) => {

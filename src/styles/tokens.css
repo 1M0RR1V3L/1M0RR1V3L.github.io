@@ -59,6 +59,7 @@
   --land-far: light-dark(#8badde, #2c4270);
   --land-mid: light-dark(#5b84c9, #223458);
   --land-near: light-dark(#34589e, #17233f);
+  --land-front: light-dark(#213c74, #0b1224);
   --water: light-dark(#bcd6f5, #1c2c4e);
 
   --sun: #fff1b8;
@@ -103,6 +104,8 @@
   --width-prose: 640px;
   --gutter: clamp(20px, 5vw, 48px);
   --tap: 44px;
+  --header: 68px;
+  --hud: 80px; /* faixa de baixo, livre para os botões e o primeiro plano */
 
   /* Movimento */
   --motion-quick: 120ms;

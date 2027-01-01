@@ -1,0 +1,11 @@
+---
+import { idioma, textos } from "../content/textos";
+
+const { ui } = textos[idioma(Astro.currentLocale)];
+---
+
+<footer class="flex flex-wrap items-center gap-x-6 gap-y-3">
+  <p class="type-small mr-auto text-muted">© {new Date().getFullYear()} 1M0RR1V3L</p>
+  <a class="type-small flex min-h-11 items-center text-link underline underline-offset-4" href="https://github.com/1M0RR1V3L/1M0RR1V3L.github.io" target="_blank" rel="noopener">{ui.codigoDoSite}</a>
+  <button id="install" class="action bordered" type="button" hidden>{ui.instalar}</button>
+</footer>

@@ -55,13 +55,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a href="#conteudo" class="action sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-30">{t.ui.pular}</a>
     <Header />
     <main id="conteudo"><slot /></main>
-    <footer class="border-t-4 border-divider">
-      <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-3 py-8">
-        <p class="type-small mr-auto text-muted">© {new Date().getFullYear()} 1M0RR1V3L</p>
-        <a class="type-small flex min-h-11 items-center text-link underline underline-offset-4" href="https://github.com/1M0RR1V3L/1M0RR1V3L.github.io" target="_blank" rel="noopener">{t.ui.codigoDoSite}</a>
-        <button id="install" class="action bordered" type="button" hidden>{t.ui.instalar}</button>
-      </div>
-    </footer>
     <Notices />
     <script>
       import "../scripts/site";
