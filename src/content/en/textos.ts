@@ -44,6 +44,12 @@ export const en: Textos = {
       papel: "Full stack developer and UI/UX, grant holder at UFC",
       descricao: "A platform that teaches programming through gamification. I worked on the frontend, the backend and the interface.",
     },
+    {
+      periodo: "2021",
+      nome: "ItaSystems Informática",
+      papel: "Intern, mandatory technical high school internship in Itapipoca, Brazil",
+      descricao: "I did maintenance and repair of desktop computers and laptops.",
+    },
   ],
   ficha: [
     ["Class", "Full stack developer"],
