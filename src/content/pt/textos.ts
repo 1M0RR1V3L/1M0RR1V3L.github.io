@@ -50,6 +50,12 @@ export const pt: Textos = {
       papel: "Desenvolvedor full stack e UI/UX, bolsista na UFC",
       descricao: "Uma plataforma que ensina programação com gamificação. Trabalhei no frontend, no backend e na interface.",
     },
+    {
+      periodo: "2021",
+      nome: "ItaSystems Informática",
+      papel: "Estagiário, estágio obrigatório do curso técnico, em Itapipoca/CE",
+      descricao: "Fiz manutenção e reparo de computadores e notebooks.",
+    },
   ],
   pesquisa: {
     laboratorio:

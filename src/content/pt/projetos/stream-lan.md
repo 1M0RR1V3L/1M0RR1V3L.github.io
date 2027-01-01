@@ -3,7 +3,9 @@ titulo: stream-lan
 ordem: 1
 emAndamento: true
 tecnologias: [TypeScript, React, WebRTC, Fastify, C++]
-arte: stream
+capa:
+  imagem: ../../../assets/stream-lan.png
+  alt: "Sala do stream-lan vista por quem assiste: a tela do host, com este portfólio aberto, ao vivo no navegador"
 codigo: https://github.com/1M0RR1V3L/stream-lan
 ---
 

@@ -2,7 +2,9 @@
 titulo: my-calendar
 ordem: 3
 tecnologias: [TypeScript, Next.js, Elysia, Drizzle, Turso]
-arte: my-calendar
+capa:
+  imagem: ../../../assets/my-calendar.png
+  alt: "Tela inicial do my-calendar: os dias da semana, as capas dos animes de hoje e os próximos episódios"
 demo:
   texto: Abrir demo
   url: https://my-calendar-chi-three.vercel.app
