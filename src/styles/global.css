@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./interaction.css" layer(components);
+@import "./world.css" layer(components);
 
 /* O Tailwind só enxerga os papéis definidos em tokens.css. */
 @theme inline {
@@ -30,15 +31,11 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body { background: var(--page); color: var(--text); font: var(--type-body); }
-  section { padding-block: var(--space-16); }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: var(--primary); color: var(--on-primary); }
-  @media (width >= 768px) { section { padding-block: var(--space-24); } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 /* Controles que só funcionam com JavaScript */

@@ -60,7 +60,8 @@ Como viram página:
 - **Topo**: paisagem em camadas, de dia no tema claro e de noite no escuro.
 - **Sobre**: caixa de diálogo curta.
 - **Skills**: tela de status. No lugar de notas ou porcentagens, cada skill mostra em qual projeto foi usada.
-- **Projetos**: seleção de fases em grade.
+- **Projetos**: fases em sequência, um cartão ao lado do outro.
+- **Percurso**: a página inicial é uma faixa horizontal de uma tela de altura, sobre a paisagem em paralaxe. A barra de energia embaixo mostra em que seção a pessoa está.
 
 ## Constraints
 
@@ -92,6 +93,7 @@ Como viram página:
 - 2026-12-31: versão em inglês em `/en/`, sem redirecionar ninguém; a troca fica no topo e no menu do celular.
 - 2026-12-31: imagem de compartilhamento só com a paisagem, o nick e o LVL 24, para servir aos dois idiomas.
 - 2026-12-31: apresentação reescrita em tom normal, sem "opa" e sem citar jogos.
+- 2026-12-31: página inicial passa a rolar só para os lados, com paralaxe; roda do mouse, toque, teclado, menu e botões levam para os lados. Se um painel não couber na altura da tela (celular deitado, zoom alto), só ele rola na vertical, para nenhum texto ser cortado. Com `prefers-reduced-motion`, a paisagem fica parada.
 - 2026-12-31: trabalho feito na branch `develop` e testado localmente.
 
 ## Open questions

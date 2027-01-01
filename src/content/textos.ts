@@ -26,6 +26,9 @@ export interface Textos {
     pular: string;
     secoes: string;
     abrirMenu: string;
+    percurso: string;
+    voltar: string;
+    avancar: string;
     tema: string;
     claro: string;
     escuro: string;

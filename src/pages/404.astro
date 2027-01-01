@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
 import Landscape from "../components/Landscape.astro";
 ---
 
 <Base titulo="Página não encontrada | 1M0RR1V3L">
-  <div class="relative h-[max(560px,calc(100svh-68px))]">
+  <div class="relative h-[max(560px,calc(100svh-var(--header)))]">
     <Landscape />
     <div class="wrap relative pt-12 md:pt-16">
       <h1 class="type-display">Você caiu no buraco</h1>
@@ -13,4 +14,5 @@ import Landscape from "../components/Landscape.astro";
       <a class="action" href="/">Voltar ao início</a>
     </div>
   </div>
+  <div class="wrap border-t-4 border-divider py-8"><Footer /></div>
 </Base>
